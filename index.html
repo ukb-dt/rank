@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Most Watched YouTube Videos by African Artists</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24, #feca57, #48ca9f);
+            padding: 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.1) 10px,
+                rgba(255,255,255,0.1) 20px
+            );
+            animation: move 10s linear infinite;
+        }
+        
+        @keyframes move {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .table-container {
+            padding: 0;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        thead th {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            font-weight: 600;
+            font-size: 1.1em;
+            padding: 20px 15px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tbody tr:hover {
+            background: linear-gradient(90deg, #f8f9ff, #e3f2fd);
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tbody tr:nth-child(even):hover {
+            background: linear-gradient(90deg, #f0f8ff, #e1f5fe);
+        }
+        
+        td {
+            padding: 18px 15px;
+            font-size: 1em;
+            vertical-align: middle;
+        }
+        
+        .rank {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: #2c3e50;
+            text-align: center;
+            width: 60px;
+        }
+        
+        .rank.top3 {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #8b5a00;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+        }
+        
+        .artist-song {
+            font-weight: 600;
+            color: #2c3e50;
+            line-height: 1.4;
+        }
+        
+        .song-title {
+            color: #e74c3c;
+            font-style: italic;
+            display: block;
+            margin-top: 3px;
+        }
+        
+        .country {
+            background: #ecf0f1;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            color: #7f8c8d;
+            display: inline-block;
+        }
+        
+        .views {
+            font-weight: 700;
+            color: #27ae60;
+            font-size: 1.1em;
+        }
+        
+        .billion {
+            color: #e74c3c;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .genre {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            display: inline-block;
+        }
+        
+        .footer {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            table {
+                font-size: 0.9em;
+            }
+            
+            td, th {
+                padding: 12px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 Most Watched YouTube Videos by African Artists</h1>
+            <p>Celebrating Africa's global musical impact on YouTube</p>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Artist</th>
+                        <th>Song Title</th>
+                        <th>Country</th>
+                        <th>Genre</th>
+                        <th>Views</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><div class="rank top3">1</div></td>
+                        <td class="artist-song">Rema ft. Selena Gomez</td>
+                        <td class="song-title">"Calm Down" (Remix)</td>
+                        <td><span class="country">🇳🇬 Nigeria</span></td>
+                        <td><span class="genre">Afrobeats</span></td>
+                        <td class="views billion">1.2B+ views</td>
+                    </tr>
+                    <tr>
+                        <td><div class="rank top3">2</div></td>
+                        <td class="artist-song">Saad Lamjarred</td>
+                        <td class="song-title">"LM3ALLEM"</td>
+                        <td><span class="country">🇲🇦 Morocco</span></td>
+                        <td><span class="genre">Arabic Pop</span></td>
+                        <td class="views billion">1.19B+ views</td>
+                    </tr>
+                    <tr>
+                        <td><div class="rank top3">3</div></td>
+                        <td class="artist-song">Aya Nakamura</td>
+                        <td class="song-title">"Djadja"</td>
+                        <td><span class="country">🇫🇷 France/Mali</span></td>
+                        <td><span class="genre">Afropop</span></td>
+                        <td class="views billion">1.02B+ views</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">4</td>
+                        <td class="artist-song">Master KG ft. Nomcebo Zikode</td>
+                        <td class="song-title">"Jerusalema"</td>
+                        <td><span class="country">🇿🇦 South Africa</span></td>
+                        <td><span class="genre">Amapiano</span></td>
+                        <td class="views">670M+ views</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">5</td>
+                        <td class="artist-song">Rema</td>
+                        <td class="song-title">"Calm Down" (Original)</td>
+                        <td><span class="country">🇳🇬 Nigeria</span></td>
+                        <td><span class="genre">Afrobeats</span></td>
+                        <td class="views">660M+ views</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">6</td>
+                        <td class="artist-song">CKay ft. Joeboy & Kuami Eugene</td>
+                        <td class="song-title">"Love Nwantiti" (Remix)</td>
+                        <td><span class="country">🇳🇬 Nigeria</span></td>
+                        <td><span class="genre">Afrobeats</span></td>
+                        <td class="views">576M+ views</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">7</td>
+                        <td class="artist-song">Magic System ft. Chawki</td>
+                        <td class="song-title">"Magic In The Air"</td>
+                        <td><span class="country">🇨🇮 Ivory Coast</span></td>
+                        <td><span class="genre">Coupé-Décalé</span></td>
+                        <td class="views">514M+ views</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">8</td>
+                        <td class="artist-song">Ayra Starr</td>
+                        <td class="song-title">"Rush"</td>
+                        <td><span class="country">🇳🇬 Nigeria</span></td>
+                        <td><span class="genre">Afrobeats</span></td>
+                        <td class="views">492M+ views</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">9</td>
+                        <td class="artist-song">Burna Boy</td>
+                        <td class="song-title">"On The Low"</td>
+                        <td><span class="country">🇳🇬 Nigeria</span></td>
+                        <td><span class="genre">Afrobeats</span></td>
+                        <td class="views">442M+ views</td>
+                    </tr>
+                    <tr>
+                        <td class="rank">10</td>
+                        <td class="artist-song">Diamond Platnumz ft. Koffi Olomide</td>
+                        <td class="song-title">"Waah!"</td>
+                        <td><span class="country">🇹🇿 Tanzania</span></td>
+                        <td><span class="genre">Bongo Flava</span></td>
+                        <td class="views">169M+ views</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Note:</strong> View counts are approximate and constantly changing. Data compiled from various sources including official YouTube channels and music analytics platforms. Last updated: September 2025.</p>
+        </div>
+    </div>
+</body>
+</html>
